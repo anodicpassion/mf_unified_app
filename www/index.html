@@ -1,30 +1,346 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-	<title>Madhav Finance</title>
-	<link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Madhav Finance</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <meta property="og:title" content="LoanFlow - Fast & Simple Loan Applications" />
+    <meta property="og:description"
+        content="Get approved for your loan in minutes. Modern, simple, and secure loan application platform." />
+    <meta property="og:type" content="website" />
+
+    <!-- <link rel="stylesheet" href="css/required.css"> -->
+
+    <script src="/js/tailwindcss.js"></script>
+    <style>
+        :root {
+            --background: 240 25% 98%;
+            --foreground: 220 20% 10%;
+            --card: 0 0% 100%;
+            --card-foreground: 220 20% 10%;
+            --primary: 184 95% 45%;
+            --primary-foreground: 0 0% 100%;
+            --secondary: 280 65% 60%;
+            --secondary-foreground: 0 0% 100%;
+            --muted: 220 15% 92%;
+            --muted-foreground: 220 10% 45%;
+            --accent: 14 90% 65%;
+            --accent-foreground: 0 0% 100%;
+            --destructive: 0 84% 60%;
+            --destructive-foreground: 0 0% 100%;
+            --border: 220 15% 88%;
+            --input: 220 15% 90%;
+            --ring: 184 95% 45%;
+            --radius: 1rem;
+            --glass-bg: rgb(255, 255, 255);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            user-select: none;
+
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 87.5%;
+            /* 14 px base instead of 16 px → ~12.5% smaller */
+        }
+
+        /* If you want an even smaller page (e.g. 75% of original) */
+        @media (max-width: 640px) {
+            html {
+                font-size: 81.25%;
+            }
+
+            /* ≈13 px on mobile */
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: hsl(var(--background));
+            color: hsl(var(--foreground));
+            line-height: 1.5;
+            -webkit-user-select: none;
+            /* Safari */
+            -ms-user-select: none;
+            /* IE 10 and IE 11 */
+            user-select: none;
+
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+        }
+
+        .glass-card-strong {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, hsl(184 95% 45%) 0%, hsl(200 95% 55%) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .btn-primary {
+            background: linear-gradient(to right, hsl(var(--primary)), hsl(var(--secondary)));
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            font-size: 1.125rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 10px 25px -5px hsl(var(--primary) / 0.3);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            color: hsl(var(--foreground));
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            font-size: 1.125rem;
+            border: 1px solid var(--glass-border);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid hsl(var(--border));
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: hsl(var(--primary));
+            box-shadow: 0 0 0 3px hsl(var(--primary) / 0.1);
+        }
+
+        .slider {
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: hsl(var(--muted));
+            outline: none;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: hsl(var(--primary));
+            cursor: pointer;
+            box-shadow: 0 2px 8px hsl(var(--primary) / 0.3);
+        }
+
+        .slider::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: hsl(var(--primary));
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 8px hsl(var(--primary) / 0.3);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 1;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .animate-scale-in {
+            animation: scaleIn 0.4s ease-out;
+        }
+    </style>
 </head>
+
 <body>
-	<div class="splash" id="splash">
-        <img src="assets/mf_splash_icon.png" alt="" style="max-width: 50%;">
+    <div class="splash" id="splash">
+        <img src="assets/splash-vector.png" alt="" style="max-width: 50%;">
     </div>
 
-	<div id="app-container" class="hidden">
-		<iframe id="webapp" src="https://v1.madhavfinance.com" frameborder="0" style="width:100%;height:100vh;border:none;"></iframe>
-	</div>
+    <div id="offline" class="offline-screen">
+        <div class=" inset-0 z-0 text-2xl  text-shadow">
+            <h1 class="font-bold gradient-text" id="user-name">No Internet</h1>
+            <span class="text-sm font-semibold text-gray-600 uppercase tracking-wider">
+                Please check connect and try again.
+            </span>
+            <br>
+            <div class="grid grid-cols-2 gap-6  pt-5  border-gray-200">
+                <div class="glass-card-strong flex justify-center items-center rounded-2xl py-3"
+                    onclick="window.location.reload()">
+                    <div class="text-xl text-gray-500">Try again</div>
+                </div>
+            </div>
 
-	<div id="offline" class="offline-screen">
-		<div>
-			<h1>No Internet Connection</h1>
-			<p>Please check your network and try again.</p>
-			<button onclick="location.reload()">Retry</button>
+        </div>
+    </div>
 
-		</div>
-	</div>
-	<script src="https://unpkg.com/@capacitor/core@latest/dist/capacitor.js"></script>
-	<script src="js/notifications-standalone.js"></script>
-	<script src="js/main.js"></script>
+    <!-- <script src="js/login.js"></script> -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <script src="https://unpkg.com/@capacitor/core@latest/dist/capacitor.js"></script>
+    <script src="js/notifications-standalone.js"></script>
+    <script src="js/base.js"></script>
+    <!-- <script src="js/main.js"></script> -->
+    <script>
+        let login_count = 0;
+        let version_check = 0;
+        function check_login() {
+            const sessionId = localStorage.getItem('session_id');
+            const userId = localStorage.getItem('userid');
+            const localData = {
+                "session_id": sessionId,
+                "userid": userId
+            }
+            if (sessionId && userId) {
+
+                fetch(base_url + "login", {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(localData),
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        console.log('Server response:', data);
+                        if (data.status == true) {
+                            window.location.href = "/home.html"
+
+                        }
+                        else {
+                            window.location.href = "/login.html"
+                        }
+                    })
+                    .catch(error => {
+                        if (login_count <= 5) {
+                            login_count = login_count + 1;
+                            console.log("attempt", login_count);
+                            check_login();
+                            return
+                        }
+                        document.getElementById('splash').style.display = 'none';
+                        const offlineDiv = document.getElementById('offline');
+                        offlineDiv.style.display = "flex";
+                        console.error('Error sending localStorage:', error);
+
+                    });
+
+            }
+            else {
+                window.location.href = "/login.html"
+            }
+        };
+        function check_version(){
+            
+            fetch(base_url + "version", {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(),
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        console.log('Server response:', data);
+                        if (data.status == true) {
+                            if (data.version == "1.0.0"){
+                                check_login()
+                            }
+                            else{
+                                window.location.href = "/update.html"
+                            }
+                        }
+                        else {
+                            window.location.href = "/update.html"
+                        }
+                    })
+                    .catch(error => {
+                        if (version_check <= 5) {
+                            version_check = version_check + 1;
+                            console.log("attempt", version_check);
+                            check_version();
+                            return
+                        }
+                        document.getElementById('splash').style.display = 'none';
+                        const offlineDiv = document.getElementById('offline');
+                        offlineDiv.style.display = "flex";
+                        console.error('Error sending version request:', error);
+
+                    });
+        }
+        check_version();
+    </script>
 </body>
+
 </html>

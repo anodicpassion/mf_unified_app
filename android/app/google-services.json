@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "667401885694",
+    "project_id": "unified-app-90f9b",
+    "storage_bucket": "unified-app-90f9b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:667401885694:android:32b495935d803304e212af",
+        "android_client_info": {
+          "package_name": "com.madhavfinance.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB7u4SLZxRDchD6_ix4BeV-ineTPf8QJj8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

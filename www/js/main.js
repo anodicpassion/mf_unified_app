@@ -38,15 +38,23 @@ function service_runner () {
   setInterval(checkConnection, 10000);
 }
 
+// (function (){
+//   setTimeout(async () => {
+//     document.getElementById('splash').style.display = 'none';
+//     service_runner();
+//
+//     // Initialize and start daily morning notifications
+//     if (window.notificationService) {
+//       await window.notificationService.init();
+//       await window.notificationService.scheduleDailyMorningNotification();
+//     }
+//   }, 1000);
+// })();
+
+
 (function (){
   setTimeout(async () => {
-    document.getElementById('splash').style.display = 'none';
-    service_runner();
-    
-    // Initialize and start daily morning notifications
-    if (window.notificationService) {
-      await window.notificationService.init();
-      await window.notificationService.scheduleDailyMorningNotification();
-    }
-  }, 1000);
+      document.getElementById('splash').style.display = 'none';
+      window.location.href = "/login.html";
+  },1000);
 })();
